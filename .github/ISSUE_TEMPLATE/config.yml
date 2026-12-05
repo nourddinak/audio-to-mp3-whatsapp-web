@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Install from Microsoft Edge Add-ons
+    url: https://microsoftedge.microsoft.com/addons/detail/npkamaclacnfgkloaicdapndopemlljc
+    about: Official signed release on the Microsoft Edge Add-ons Store
+  - name: Privacy Policy & Permissions
+    url: https://nourddinak.github.io/audio-to-mp3-whatsapp-web/privacy.html
+    about: Review how local offline audio transcoding and permissions operate

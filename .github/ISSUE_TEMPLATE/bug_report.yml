@@ -1,0 +1,42 @@
+name: Bug Report
+description: Report an issue with WhatsApp Web audio capture or MP3 conversion
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: browser
+    attributes:
+      label: Browser
+      options:
+        - Microsoft Edge
+        - Google Chrome
+        - Brave
+        - Opera / Vivaldi
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Extension Version
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: workflow
+    attributes:
+      label: Capture Method Used
+      options:
+        - Inline chat button (unplayed message)
+        - Inline chat button (already played message)
+        - Native WhatsApp Download menu auto-convert
+        - Popup Session Audio Vault
+        - Popup Local File Dropzone (.ogg / .opus)
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Steps to Reproduce & Observed Behavior
+      description: Describe what happened without including any private chat content or personal phone numbers.
+    validations:
+      required: true

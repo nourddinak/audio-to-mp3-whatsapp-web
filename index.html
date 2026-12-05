@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Audio to MP3 for WhatsApp Web — Offline Voice Message MP3 Downloader</title>
+    <meta
+      name="description"
+      content="Download WhatsApp Web voice notes and audio messages directly as standard MP3 files offline in your browser. Supports 128k/192k/320k bitrates, inline chat buttons, and local OGG/Opus to MP3 conversion."
+    />
+    <meta
+      name="keywords"
+      content="WhatsApp audio to MP3, download WhatsApp voice message MP3, WhatsApp Web voice note downloader, OGG to MP3 converter extension, Opus to MP3 offline, Edge extension WhatsApp MP3, Chrome extension WhatsApp audio"
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
+    <link rel="apple-touch-icon" href="./assets/logo-512.png" />
+
+    <!-- Multilingual SEO Alternates -->
+    <link rel="alternate" hreflang="x-default" href="./" />
+    <link rel="alternate" hreflang="en" href="./" />
+    <link rel="alternate" hreflang="es" href="./?lang=es" />
+    <link rel="alternate" hreflang="pt-BR" href="./?lang=pt-BR" />
+    <link rel="alternate" hreflang="ar" href="./?lang=ar" />
+    <link rel="alternate" hreflang="fr" href="./?lang=fr" />
+    <link rel="alternate" hreflang="de" href="./?lang=de" />
+    <link rel="alternate" hreflang="hi" href="./?lang=hi" />
+    <link rel="alternate" hreflang="id" href="./?lang=id" />
+    <link rel="alternate" hreflang="tr" href="./?lang=tr" />
+    <link rel="alternate" hreflang="ru" href="./?lang=ru" />
+    <link rel="alternate" hreflang="zh-CN" href="./?lang=zh-CN" />
+    <link rel="alternate" hreflang="ja" href="./?lang=ja" />
+
+    <!-- AI & LLM Discovery Endpoints -->
+    <link rel="alternate" type="text/markdown" href="./llms.txt" title="LLM Index" />
+    <link rel="alternate" type="text/markdown" href="./llms-full.txt" title="LLM Technical Specification" />
+
+    <!-- Open Graph / Social Preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Audio to MP3 for WhatsApp Web — Offline MP3 Downloader" />
+    <meta
+      property="og:description"
+      content="Save voice messages and audio files from WhatsApp Web directly as MP3 offline in your browser. Zero uploads, zero tracking."
+    />
+    <meta property="og:image" content="./assets/og-banner-1200x630.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- X / Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Audio to MP3 for WhatsApp Web" />
+    <meta
+      name="twitter:description"
+      content="Convert and download WhatsApp Web voice notes (.ogg / Opus) directly as MP3 files 100% offline in your browser."
+    />
+    <meta name="twitter:image" content="./assets/og-banner-1200x630.png" />
+
+    <link rel="stylesheet" href="./styles.css" />
+
+    <!-- Rich Search & AI Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "Audio to MP3 for WhatsApp Web",
+            "applicationCategory": "BrowserApplication",
+            "applicationSubCategory": "Multimedia & Audio Utility",
+            "operatingSystem": "Windows, macOS, Linux, ChromeOS",
+            "softwareVersion": "1.0.0",
+            "description": "Manifest V3 browser extension that decodes and converts WhatsApp Web voice messages (.ogg / Opus) and local audio files into standard CBR MP3 files entirely offline in local browser memory.",
+            "downloadUrl": "https://microsoftedge.microsoft.com/addons/detail/npkamaclacnfgkloaicdapndopemlljc",
+            "installUrl": "https://microsoftedge.microsoft.com/addons/detail/npkamaclacnfgkloaicdapndopemlljc",
+            "screenshot": "./assets/screenshot-overview.png",
+            "featureList": [
+              "Inline one-click MP3 download button inside WhatsApp Web voice notes",
+              "Muted instant capture for unplayed voice messages",
+              "Automatic conversion of native WhatsApp .ogg menu downloads to .mp3",
+              "Offline local drag-and-drop converter for .ogg, .opus, .m4a, .aac, .wav, and .webm",
+              "Configurable 128 kbps, 192 kbps, and 320 kbps constant-bitrate MP3 encoding",
+              "100% client-side execution with zero telemetry or external servers"
+            ],
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I download a WhatsApp Web voice message as an MP3 file?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Install Audio to MP3 for WhatsApp Web from Microsoft Edge Add-ons, open web.whatsapp.com, and click the circular monochrome download icon inside any voice message bar. The clip is decoded and saved immediately as a standard .mp3 file."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Are my WhatsApp voice messages uploaded to any external server?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. 100% of audio decoding and MP3 encoding happens locally inside your browser's memory using the native Web Audio API. Zero bytes of audio or chat metadata ever leave your computer."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do I have to listen to the entire voice note before downloading it as MP3?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Clicking the inline MP3 button on an unplayed voice message performs a muted instant capture, grabbing the decrypted stream silently without playing sound out loud."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I also convert local .ogg or .opus files already saved on my computer?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Open the extension toolbar popup and drag any local .ogg, .opus, .m4a, .aac, .wav, or .webm files onto the dropzone to batch-convert them offline into MP3."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a href="./" class="brand-link">
+          <img src="./assets/logo.svg" alt="Audio to MP3 Logo" width="28" height="28" />
+          <span>Audio to MP3</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#features">Features</a>
+          <a href="#specs">Specs</a>
+          <a href="#faq">FAQ</a>
+          <a href="./llm.html">LLM Spec</a>
+          <a href="./privacy.html">Privacy</a>
+          <select id="langSelect" class="lang-select" aria-label="Language">
+            <option value="en">English</option>
+            <option value="es">Español</option>
+            <option value="pt-BR">Português (BR)</option>
+            <option value="ar">العربية</option>
+            <option value="fr">Français</option>
+            <option value="de">Deutsch</option>
+            <option value="hi">हिन्दी</option>
+            <option value="id">Indonesia</option>
+            <option value="tr">Türkçe</option>
+            <option value="ru">Русский</option>
+            <option value="zh-CN">简体中文</option>
+            <option value="ja">日本語</option>
+          </select>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container">
+          <div class="eyebrow">
+            <svg viewBox="0 0 16 16" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2.5" y="7" width="11" height="7" rx="1.5"></rect>
+              <path d="M5 7V4.75a3 3 0 0 1 6 0V7"></path>
+            </svg>
+            <span data-i18n="badge">100% Offline Browser Extension</span>
+          </div>
+
+          <h1 data-i18n="h1">Audio to MP3 for WhatsApp Web</h1>
+          <p class="hero-sub" data-i18n="sub">
+            Download WhatsApp Web voice notes and audio attachments directly as standard MP3 files. Local 48 kHz decoding, selectable 128k/192k/320k bitrates, zero uploads.
+          </p>
+
+          <div class="cta-group">
+            <a
+              class="btn-primary"
+              href="https://microsoftedge.microsoft.com/addons/detail/npkamaclacnfgkloaicdapndopemlljc"
+              target="_blank"
+              rel="noopener"
+            >
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10 3v9.5"></path>
+                <path d="M6.5 9L10 12.5 13.5 9"></path>
+                <path d="M4 16.25h12"></path>
+              </svg>
+              <span data-i18n="edgeCta">Get on Microsoft Edge Add-ons</span>
+            </a>
+
+            <span class="btn-secondary" aria-disabled="true" data-chrome-store-url="">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="10" cy="10" r="7.5"></circle>
+                <circle cx="10" cy="10" r="2.75"></circle>
+                <path d="M10 7.25h6.9"></path>
+              </svg>
+              <span data-i18n="chromeCta">Chrome Web Store (Soon)</span>
+            </span>
+          </div>
+
+          <div class="showcase-frame">
+            <img
+              src="./assets/screenshot-overview.png"
+              alt="Audio to MP3 for WhatsApp Web Popup UI, Info Popover, and Inline Chat Button"
+              width="1280"
+              height="800"
+              fetchpriority="high"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2 data-i18n="featHeading">Engineered for Speed and Privacy</h2>
+            <p data-i18n="featSub">Three capture workflows operating entirely in local browser memory.</p>
+          </div>
+
+          <div class="grid-3">
+            <article class="feature-card">
+              <div class="icon-chip" aria-hidden="true">
+                <svg viewBox="0 0 18 18" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3.5 5a1.5 1.5 0 0 1 1.5-1.5h8A1.5 1.5 0 0 1 14.5 5v5.5A1.5 1.5 0 0 1 13 12H7l-3.5 2.5V5z"></path>
+                </svg>
+              </div>
+              <h3 data-i18n="f1Title">Inline Chat Control</h3>
+              <p data-i18n="f1Body">
+                Adds a monochrome MP3 download icon inside every voice note bar on WhatsApp Web, including muted instant capture for unplayed clips.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="icon-chip" aria-hidden="true">
+                <svg viewBox="0 0 18 18" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="9" cy="9" r="6.25"></circle>
+                  <path d="M9 6v5.5"></path>
+                  <path d="M6.75 9.25L9 11.5l2.25-2.25"></path>
+                </svg>
+              </div>
+              <h3 data-i18n="f2Title">Menu Auto-Conversion</h3>
+              <p data-i18n="f2Body">
+                Intercepts native WhatsApp .ogg / Opus downloads and converts them straight into clean .mp3 files automatically.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="icon-chip" aria-hidden="true">
+                <svg viewBox="0 0 18 18" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 12.5V4"></path>
+                  <path d="M6 7l3-3 3 3"></path>
+                  <path d="M3.5 12.5v1.5a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-1.5"></path>
+                </svg>
+              </div>
+              <h3 data-i18n="f3Title">Local File Dropzone</h3>
+              <p data-i18n="f3Body">
+                Drag and drop existing .ogg, .opus, .m4a, .aac, .wav, or .webm files into the toolbar popup for instant offline MP3 conversion.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="icon-chip" aria-hidden="true">
+                <svg viewBox="0 0 18 18" stroke-width="1.65" stroke-linecap="round">
+                  <path d="M3 7.5v3"></path>
+                  <path d="M6 4.5v9"></path>
+                  <path d="M9 6.5v5"></path>
+                  <path d="M12 3.5v11"></path>
+                  <path d="M15 7v4"></path>
+                </svg>
+              </div>
+              <h3 data-i18n="f4Title">Session Audio Vault</h3>
+              <p data-i18n="f4Body">
+                Lists voice notes captured in the active tab for single-click or batch Save All downloads.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="icon-chip" aria-hidden="true">
+                <svg viewBox="0 0 18 18" stroke-width="1.65" stroke-linecap="round">
+                  <path d="M3 5.5h12"></path>
+                  <circle cx="6.5" cy="5.5" r="1.75" fill="#111115"></circle>
+                  <path d="M3 12.5h12"></path>
+                  <circle cx="11.5" cy="12.5" r="1.75" fill="#111115"></circle>
+                </svg>
+              </div>
+              <h3 data-i18n="f5Title">128k / 192k / 320k CBR</h3>
+              <p data-i18n="f5Body">
+                Select compact 128 kbps encoding for voice notes or up to 320 kbps constant bitrate for music attachments.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="icon-chip" aria-hidden="true">
+                <svg viewBox="0 0 18 18" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 2.5L3.5 5v4.25c0 3.4 2.35 5.95 5.5 6.75 3.15-.8 5.5-3.35 5.5-6.75V5L9 2.5z"></path>
+                </svg>
+              </div>
+              <h3 data-i18n="f6Title">Zero Data Collection</h3>
+              <p data-i18n="f6Body">
+                No external servers, no telemetry, no analytics SDKs. Audio buffers never leave your machine.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="specs" class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2>Technical Specifications</h2>
+            <p>Built on Manifest V3 and hardware-accelerated browser audio primitives.</p>
+          </div>
+
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <tbody>
+                <tr>
+                  <th>Extension Store ID (Edge)</th>
+                  <td>
+                    <a href="https://microsoftedge.microsoft.com/addons/detail/npkamaclacnfgkloaicdapndopemlljc" target="_blank" rel="noopener">
+                      <code>npkamaclacnfgkloaicdapndopemlljc</code>
+                    </a>
+                  </td>
+                </tr>
+                <tr>
+                  <th>Supported Browsers</th>
+                  <td>Microsoft Edge, Google Chrome (Store listing coming soon), Brave, Opera, Vivaldi</td>
+                </tr>
+                <tr>
+                  <th>Input Container Formats</th>
+                  <td><code>.ogg</code> (Opus), <code>.opus</code>, <code>.oga</code>, <code>.m4a</code>, <code>.aac</code>, <code>.wav</code>, <code>.webm</code>, <code>.flac</code></td>
+                </tr>
+                <tr>
+                  <th>Output Encoding</th>
+                  <td>MPEG-1 Layer III (<code>.mp3</code>), 48 kHz sample rate, CBR <code>128</code> / <code>192</code> / <code>320 kbps</code></td>
+                </tr>
+                <tr>
+                  <th>Network &amp; Telemetry</th>
+                  <td><code>0</code> outbound requests — 100% local in-memory processing</td>
+                </tr>
+                <tr>
+                  <th>Manifest Permissions</th>
+                  <td><code>downloads</code>, <code>storage</code>, <code>https://web.whatsapp.com/*</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="section">
+        <div class="container">
+          <div class="section-head">
+            <h2>Frequently Asked Questions</h2>
+            <p>Common questions about WhatsApp Web voice message conversion and privacy.</p>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>
+                <span>Why does WhatsApp Web save voice messages as .ogg instead of .mp3 by default?</span>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 6l4 4 4-4"></path></svg>
+              </summary>
+              <div class="faq-answer">
+                WhatsApp encodes voice notes using the Opus codec inside an Ogg container (<code>.ogg</code>), which many desktop editors, car stereos, and legacy media players cannot open directly. This extension decodes the Opus stream via Web Audio API and saves universally compatible <code>.mp3</code> files.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span>Do I need to play a voice message out loud before downloading it?</span>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 6l4 4 4-4"></path></svg>
+              </summary>
+              <div class="faq-answer">
+                No. Clicking the inline download icon on an unplayed message triggers a muted silent capture that intercepts the decrypted audio buffer in milliseconds without playing sound through your speakers.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span>Does this extension upload my private voice messages to a cloud converter?</span>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 6l4 4 4-4"></path></svg>
+              </summary>
+              <div class="faq-answer">
+                Never. Every step runs offline inside your browser tab using native Web Audio decoding and a statically bundled MP3 encoder. No external network connections exist in the extension.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span>When will the Chrome Web Store link be available?</span>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 6l4 4 4-4"></path></svg>
+              </summary>
+              <div class="faq-answer">
+                The Microsoft Edge Add-ons release is live now (and can also be installed directly in Chromium browsers that support Edge Add-ons). The dedicated Chrome Web Store link will be added on this page as soon as listing review completes.
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <p>Independent browser extension. Not affiliated with, endorsed, or sponsored by WhatsApp LLC or Meta Platforms, Inc.</p>
+        <div class="footer-links">
+          <a href="https://microsoftedge.microsoft.com/addons/detail/npkamaclacnfgkloaicdapndopemlljc" target="_blank" rel="noopener">Microsoft Edge Store</a>
+          <a href="./llm.html">LLM &amp; AI Spec</a>
+          <a href="./llms.txt">llms.txt</a>
+          <a href="./privacy.html">Privacy Policy</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./i18n-site.js"></script>
+  </body>
+</html>

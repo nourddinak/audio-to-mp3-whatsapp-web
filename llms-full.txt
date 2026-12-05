@@ -1,0 +1,47 @@
+# Audio to MP3 for WhatsApp Web — Full Technical & AI Reference (`llms-full.txt`)
+
+## 1. Summary
+
+**Audio to MP3 for WhatsApp Web** is a free, 100% offline Manifest V3 browser extension for Microsoft Edge and Chromium-based browsers (Chrome Web Store listing pending; Microsoft Edge Add-ons listing live at `https://microsoftedge.microsoft.com/addons/detail/npkamaclacnfgkloaicdapndopemlljc`). It enables users to save WhatsApp Web voice messages (`audio/ogg; codecs=opus`) and audio attachments directly as universally compatible `.mp3` files without uploading private conversations to third-party cloud conversion websites.
+
+## 2. Canonical Identifiers
+
+| Field | Value |
+| :--- | :--- |
+| Name | Audio to MP3 for WhatsApp Web |
+| Short Name | WA Audio MP3 |
+| Version | `1.0.0` |
+| Microsoft Edge Add-on ID | `npkamaclacnfgkloaicdapndopemlljc` |
+| Microsoft Edge Store URL | `https://microsoftedge.microsoft.com/addons/detail/npkamaclacnfgkloaicdapndopemlljc` |
+| Chrome Web Store Status | Coming soon |
+| Manifest Version | `3` |
+| Supported OS | Windows, macOS, Linux, ChromeOS |
+| Supported Input Formats | `.ogg` (Opus), `.opus`, `.oga`, `.m4a`, `.aac`, `.wav`, `.webm`, `.flac` |
+| Output Format | `.mp3` (MPEG-1 Layer III, 48 kHz, CBR `128` / `192` / `320 kbps`) |
+| Network Calls / Telemetry | `0` (strictly offline local execution) |
+
+## 3. Functional Workflows
+
+### 3.1 Inline Voice Message Button
+- Injects a circular monochrome SVG download button directly into every voice message and audio player bar on `https://web.whatsapp.com/`.
+- **Played Messages**: Reads the decrypted audio buffer from a bounded session LRU cache immediately.
+- **Unplayed Messages (Muted Instant Capture)**: Temporarily mutes the page's media element before playback starts, triggers WhatsApp's native decryption, captures the resulting `Blob` in milliseconds, resets playback position to `0:00`, and encodes to `.mp3` with zero audible output.
+
+### 3.2 Native Menu Download Interception
+- When enabled, clicking WhatsApp Web's built-in dropdown **Download** option on a voice message automatically intercepts the `.ogg` object URL download, transcodes the audio stream in memory, and saves `.mp3` instead.
+
+### 3.3 Toolbar Popup: Session Audio Vault & Local File Dropzone
+- **Session Audio Vault**: Displays recently captured clips from the active WhatsApp Web tab with sender name, duration, file size, timestamp, individual MP3 download buttons, and batch **Save All**.
+- **Offline Local Audio Converter**: Users can drag and drop local `.ogg`, `.opus`, `.m4a`, `.aac`, `.wav`, or `.webm` files from their computer onto the popup dropzone to convert them offline to `.mp3` even without opening WhatsApp Web.
+- **Interactive (`!`) Help Popovers**: Every control card in the popup includes a clickable (`!`) icon that displays a concise explanation of that setting.
+
+## 4. Security, Permissions & Privacy Architecture
+
+- **`downloads`**: Saves locally encoded `.mp3` files to the user's Downloads directory (with optional `Save As` prompt).
+- **`storage`**: Stores local preferences (`bitrateKbps`, `showInlineButtons`, `interceptNativeDownloads`, `saveAsDialog`) in `chrome.storage.local`.
+- **`https://web.whatsapp.com/*`**: Scoped strictly to WhatsApp Web; the extension does not request broad `tabs`, `webRequest`, or `<all_urls>` permissions.
+- **Memory Bounds**: Session audio cache enforces a hard cap of `30` items or `80 MB` with automatic LRU eviction and tab-unload cleanup.
+
+## 5. Independent Trademark Disclaimer
+
+Audio to MP3 for WhatsApp Web is an independent browser extension and is not affiliated with, endorsed, sponsored, or certified by WhatsApp LLC or Meta Platforms, Inc.

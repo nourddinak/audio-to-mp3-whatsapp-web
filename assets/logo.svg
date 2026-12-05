@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="256" y1="24" x2="256" y2="488" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#232329"/>
+      <stop offset="100%" stop-color="#0d0d11"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="256" y1="24" x2="256" y2="488" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.06"/>
+    </linearGradient>
+  </defs>
+  <rect x="26" y="26" width="460" height="460" rx="112" fill="url(#bg)" stroke="url(#rim)" stroke-width="6"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <line x1="126" y1="214" x2="126" y2="298" stroke="#a1a1aa" stroke-width="34"/>
+    <line x1="194" y1="152" x2="194" y2="360" stroke="#e4e4e7" stroke-width="34"/>
+    <line x1="322" y1="136" x2="322" y2="318" stroke="#f4f4f5" stroke-width="36"/>
+    <polyline points="256,256 322,324 388,256" stroke="#f4f4f5" stroke-width="36"/>
+    <line x1="252" y1="382" x2="392" y2="382" stroke="#f4f4f5" stroke-width="34"/>
+  </g>
+</svg>

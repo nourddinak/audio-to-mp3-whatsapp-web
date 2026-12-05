@@ -1,0 +1,12 @@
+# Never commit extension source bundles, private keys, or OS junk to the public hub repo
+node_modules/
+dist/
+src/
+*.zip
+*.crx
+*.pem
+*.key
+.env
+.env.*
+.DS_Store
+Thumbs.db

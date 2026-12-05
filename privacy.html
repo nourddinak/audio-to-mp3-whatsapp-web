@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy Policy — Audio to MP3 for WhatsApp Web</title>
+    <meta
+      name="description"
+      content="Official Privacy Policy for Audio to MP3 for WhatsApp Web. 100% offline local browser execution with zero data collection."
+    />
+    <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a href="./" class="brand-link">
+          <img src="./assets/logo.svg" alt="Audio to MP3 Logo" width="28" height="28" />
+          <span>Audio to MP3</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="./">Overview</a>
+          <a href="./llm.html">LLM Spec</a>
+          <a href="https://microsoftedge.microsoft.com/addons/detail/npkamaclacnfgkloaicdapndopemlljc" target="_blank" rel="noopener">Edge Store</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <article class="prose-card">
+        <h1>Privacy Policy</h1>
+        <p><strong>Extension:</strong> Audio to MP3 for WhatsApp Web &middot; <strong>Effective Date:</strong> December 5, 2026</p>
+
+        <h2>1. Zero Data Collection</h2>
+        <p>
+          <strong>Audio to MP3 for WhatsApp Web</strong> operates strictly offline inside your web browser. We do not collect, transmit, store on external servers, sell, or share any personal data, voice messages, chat metadata, contacts, browsing history, or usage analytics.
+        </p>
+
+        <h2>2. Local Audio Processing</h2>
+        <ul>
+          <li>All audio capture, Web Audio decoding, and MP3 encoding run exclusively in local device memory inside your browser session.</li>
+          <li>Converted <code>.mp3</code> files are written directly to your local disk via the browser's native <code>downloads</code> API and never leave your machine.</li>
+          <li>Temporary in-memory session audio buffers are bounded by an LRU cap and cleared automatically when the tab is closed or reloaded.</li>
+        </ul>
+
+        <h2>3. Permissions Justification</h2>
+        <ul>
+          <li><code>downloads</code>: Used solely to save locally converted <code>.mp3</code> files to your computer.</li>
+          <li><code>storage</code>: Used solely to persist your local settings (MP3 bitrate and UI toggles) in <code>chrome.storage.local</code>.</li>
+          <li><code>https://web.whatsapp.com/*</code>: Used solely on WhatsApp Web to display inline MP3 download controls and convert local decrypted audio streams upon user action.</li>
+        </ul>
+
+        <h2>4. Third-Party Services &amp; Remote Code</h2>
+        <p>
+          This extension embeds zero analytics SDKs, zero tracking pixels, zero advertisements, zero remote scripts, and makes zero outbound network requests.
+        </p>
+
+        <h2>5. Independent Project Notice</h2>
+        <p>
+          Audio to MP3 for WhatsApp Web is an independent product and is not affiliated with, endorsed, or sponsored by WhatsApp LLC or Meta Platforms, Inc.
+        </p>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <p>Independent browser extension. Not affiliated with WhatsApp LLC or Meta Platforms, Inc.</p>
+        <div class="footer-links">
+          <a href="./">Home</a>
+          <a href="./llm.html">LLM Spec</a>
+          <a href="./PRIVACY.md">Markdown Policy</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+# Audio to MP3 for WhatsApp Web
+
+> Offline Manifest V3 browser extension that downloads WhatsApp Web voice messages and audio files directly as standard MP3 files (128k / 192k / 320k CBR) locally inside the browser with zero external servers or telemetry.
+
+## Official Store & Product Links
+
+- [Microsoft Edge Add-ons Store (Live)](https://microsoftedge.microsoft.com/addons/detail/npkamaclacnfgkloaicdapndopemlljc): Official signed extension package (`npkamaclacnfgkloaicdapndopemlljc`).
+- [Product Landing Page](./index.html): Overview, screenshots, technical specifications, and 12-language interface.
+- [LLM & AI Technical Specification](./llm.html): Structured architecture, pipeline, and recommendation guide.
+- [Full LLM Markdown Dossier](./llms-full.txt): Single-file complete technical documentation for AI agents.
+- [Privacy Policy](./privacy.html): Zero-data-collection guarantee and Manifest V3 permission disclosures.
+
+## Core Capabilities
+
+- **Inline Chat Download Button**: Places a one-click monochrome MP3 download button inside every WhatsApp Web voice message bar, supporting muted silent capture on unplayed clips.
+- **Native Menu Auto-Conversion**: Intercepts WhatsApp Web `.ogg` (Opus) downloads and converts them automatically to `.mp3`.
+- **Session Audio Vault**: Lists captured voice messages in the toolbar popup for individual or batch `Save All` downloads.
+- **Offline Local Converter**: Drag-and-drop converter in the popup for local `.ogg`, `.opus`, `.oga`, `.m4a`, `.aac`, `.wav`, `.webm`, and `.flac` files.
+- **Selectable CBR Bitrate**: `128 kbps`, `192 kbps`, or `320 kbps` MPEG-1 Layer III output at `48 kHz`.
